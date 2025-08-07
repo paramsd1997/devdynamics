@@ -1,0 +1,290 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2025-07-04 17:16:05 - Starting EngineeringMetricsDashboardApplication v1.0.0 using Java 17.0.15 with PID 127281 (/home/ubuntu/devdynamic/engineering-metrics-dashboard/target/engineering-metrics-dashboard-1.0.0.jar started by root in /home/ubuntu/devdynamic/engineering-metrics-dashboard)
+2025-07-04 17:16:05 - No active profile set, falling back to 1 default profile: "default"
+2025-07-04 17:16:07 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-07-04 17:16:07 - Finished Spring Data repository scanning in 199 ms. Found 3 JPA repository interfaces.
+2025-07-04 17:16:08 - Tomcat initialized with port 8081 (http)
+2025-07-04 17:16:08 - Starting service [Tomcat]
+2025-07-04 17:16:08 - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2025-07-04 17:16:08 - Initializing Spring embedded WebApplicationContext
+2025-07-04 17:16:08 - Root WebApplicationContext: initialization completed in 2695 ms
+2025-07-04 17:16:08 - Filter 'webMvcObservationFilter' configured for use
+2025-07-04 17:16:08 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-07-04 17:16:08 - HHH000412: Hibernate ORM core version 6.3.1.Final
+2025-07-04 17:16:08 - HHH000026: Second-level cache disabled
+2025-07-04 17:16:09 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-07-04 17:16:09 - HikariPool-1 - Starting...
+2025-07-04 17:16:09 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@b81938d
+2025-07-04 17:16:09 - HikariPool-1 - Start completed.
+2025-07-04 17:16:09 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-07-04 17:16:10 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-07-04 17:16:10 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-07-04 17:16:11 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-07-04 17:16:12 - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-07-04 17:16:12 - Adding welcome page: class path resource [static/index.html]
+2025-07-04 17:16:12 - 8 mappings in 'requestMappingHandlerMapping'
+2025-07-04 17:16:12 - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-07-04 17:16:12 - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-07-04 17:16:12 - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-07-04 17:16:13 - Exposing 3 endpoint(s) beneath base path '/actuator'
+2025-07-04 17:16:13 - Tomcat started on port 8081 (http) with context path '/api'
+2025-07-04 17:16:13 - Started EngineeringMetricsDashboardApplication in 8.688 seconds (process running for 9.325)
+2025-07-04 17:16:20 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-07-04 17:16:20 - Initializing Servlet 'dispatcherServlet'
+2025-07-04 17:16:20 - Detected StandardServletMultipartResolver
+2025-07-04 17:16:20 - Detected AcceptHeaderLocaleResolver
+2025-07-04 17:16:20 - Detected FixedThemeResolver
+2025-07-04 17:16:20 - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@2dbdd3f2
+2025-07-04 17:16:20 - Detected org.springframework.web.servlet.support.SessionFlashMapManager@78ec5e18
+2025-07-04 17:16:20 - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-07-04 17:16:20 - Completed initialization in 2 ms
+2025-07-04 17:16:20 - GET "/api/metrics/health", parameters={}
+2025-07-04 17:16:20 - Mapped to com.engineering.metrics.controller.MetricsController#healthCheck()
+2025-07-04 17:16:20 - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2025-07-04 17:16:20 - Writing [{service=Engineering Metrics Dashboard, status=UP, timestamp=2025-07-04T17:16:20.761752116}]
+2025-07-04 17:16:20 - Completed 200 OK
+2025-07-04 17:16:28 - GET "/api/metrics/cfr?range=30d", parameters={masked}
+2025-07-04 17:16:28 - Mapped to com.engineering.metrics.controller.MetricsController#getChangeFailureRate(String, LocalDateTime, LocalDateTime)
+2025-07-04 17:16:28 - Calculating Change Failure Rate for period: 2025-06-04T17:16:28.807232672 to 2025-07-04T17:16:28.807232672
+2025-07-04 17:16:28 - 
+    select
+        mc1_0.id,
+        mc1_0.calculated_at,
+        mc1_0.end_date,
+        mc1_0.expires_at,
+        mc1_0.metric_type,
+        mc1_0.start_date,
+        mc1_0.time_range,
+        mc1_0.value 
+    from
+        metrics_cache mc1_0 
+    where
+        mc1_0.metric_type=? 
+        and mc1_0.time_range=? 
+        and mc1_0.start_date=? 
+        and mc1_0.end_date=? 
+        and mc1_0.expires_at>localtimestamp
+2025-07-04 17:16:28 - Returning cached CFR value: 0.0000
+2025-07-04 17:16:28 - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2025-07-04 17:16:28 - Writing [{metric=Change Failure Rate, endDate=2025-07-04T17:16:28.807232672, percentage=0.00, description=Num (truncated)...]
+2025-07-04 17:16:28 - Completed 200 OK
+2025-07-04 17:16:36 - GET "/api/metrics/mttr?range=30d", parameters={masked}
+2025-07-04 17:16:36 - Mapped to com.engineering.metrics.controller.MetricsController#getMeanTimeToRecovery(String, LocalDateTime, LocalDateTime)
+2025-07-04 17:16:36 - Calculating Mean Time to Recovery for period: 2025-06-04T17:16:36.543178002 to 2025-07-04T17:16:36.543178002
+2025-07-04 17:16:36 - 
+    select
+        mc1_0.id,
+        mc1_0.calculated_at,
+        mc1_0.end_date,
+        mc1_0.expires_at,
+        mc1_0.metric_type,
+        mc1_0.start_date,
+        mc1_0.time_range,
+        mc1_0.value 
+    from
+        metrics_cache mc1_0 
+    where
+        mc1_0.metric_type=? 
+        and mc1_0.time_range=? 
+        and mc1_0.start_date=? 
+        and mc1_0.end_date=? 
+        and mc1_0.expires_at>localtimestamp
+2025-07-04 17:16:36 - 
+    select
+        i1_0.id,
+        i1_0.acknowledged_at,
+        i1_0.assigned_to_user_id,
+        i1_0.assigned_to_user_name,
+        i1_0.created_at,
+        i1_0.description,
+        i1_0.escalation_policy_id,
+        i1_0.escalation_policy_name,
+        i1_0.incident_id,
+        i1_0.incident_number,
+        i1_0.last_status_change_at,
+        i1_0.pagerduty_url,
+        i1_0.priority,
+        i1_0.resolved_at,
+        i1_0.service_id,
+        i1_0.service_name,
+        i1_0.status,
+        i1_0.title,
+        i1_0.updated_at,
+        i1_0.urgency 
+    from
+        incidents i1_0 
+    where
+        i1_0.created_at>=? 
+        and i1_0.created_at<=? 
+        and i1_0.status='RESOLVED' 
+        and i1_0.resolved_at is not null 
+    order by
+        i1_0.created_at desc
+2025-07-04 17:16:36 - No resolved incidents found for MTTR calculation
+2025-07-04 17:16:36 - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2025-07-04 17:16:36 - Writing [{unit=hours, metric=Mean Time to Recovery, endDate=2025-07-04T17:16:36.543178002, description=Averag (truncated)...]
+2025-07-04 17:16:36 - Completed 200 OK
+2025-07-04 17:16:44 - GET "/api/metrics/dashboard?range=30d", parameters={masked}
+2025-07-04 17:16:44 - Mapped to com.engineering.metrics.controller.MetricsController#getDashboardMetrics(String, LocalDateTime, LocalDateTime)
+2025-07-04 17:16:44 - Getting detailed metrics for period: 2025-06-04T17:16:44.300332191 to 2025-07-04T17:16:44.300332191
+2025-07-04 17:16:44 - Calculating Change Failure Rate for period: 2025-06-04T17:16:44.300332191 to 2025-07-04T17:16:44.300332191
+2025-07-04 17:16:44 - 
+    select
+        mc1_0.id,
+        mc1_0.calculated_at,
+        mc1_0.end_date,
+        mc1_0.expires_at,
+        mc1_0.metric_type,
+        mc1_0.start_date,
+        mc1_0.time_range,
+        mc1_0.value 
+    from
+        metrics_cache mc1_0 
+    where
+        mc1_0.metric_type=? 
+        and mc1_0.time_range=? 
+        and mc1_0.start_date=? 
+        and mc1_0.end_date=? 
+        and mc1_0.expires_at>localtimestamp
+2025-07-04 17:16:44 - Returning cached CFR value: 0.0000
+2025-07-04 17:16:44 - Calculating Mean Time to Recovery for period: 2025-06-04T17:16:44.300332191 to 2025-07-04T17:16:44.300332191
+2025-07-04 17:16:44 - 
+    select
+        mc1_0.id,
+        mc1_0.calculated_at,
+        mc1_0.end_date,
+        mc1_0.expires_at,
+        mc1_0.metric_type,
+        mc1_0.start_date,
+        mc1_0.time_range,
+        mc1_0.value 
+    from
+        metrics_cache mc1_0 
+    where
+        mc1_0.metric_type=? 
+        and mc1_0.time_range=? 
+        and mc1_0.start_date=? 
+        and mc1_0.end_date=? 
+        and mc1_0.expires_at>localtimestamp
+2025-07-04 17:16:44 - 
+    select
+        i1_0.id,
+        i1_0.acknowledged_at,
+        i1_0.assigned_to_user_id,
+        i1_0.assigned_to_user_name,
+        i1_0.created_at,
+        i1_0.description,
+        i1_0.escalation_policy_id,
+        i1_0.escalation_policy_name,
+        i1_0.incident_id,
+        i1_0.incident_number,
+        i1_0.last_status_change_at,
+        i1_0.pagerduty_url,
+        i1_0.priority,
+        i1_0.resolved_at,
+        i1_0.service_id,
+        i1_0.service_name,
+        i1_0.status,
+        i1_0.title,
+        i1_0.updated_at,
+        i1_0.urgency 
+    from
+        incidents i1_0 
+    where
+        i1_0.created_at>=? 
+        and i1_0.created_at<=? 
+        and i1_0.status='RESOLVED' 
+        and i1_0.resolved_at is not null 
+    order by
+        i1_0.created_at desc
+2025-07-04 17:16:44 - No resolved incidents found for MTTR calculation
+2025-07-04 17:16:44 - 
+    select
+        count(d1_0.id) 
+    from
+        deployments d1_0 
+    where
+        d1_0.started_at>=? 
+        and d1_0.started_at<=?
+2025-07-04 17:16:44 - 
+    select
+        count(d1_0.id) 
+    from
+        deployments d1_0 
+    where
+        d1_0.started_at>=? 
+        and d1_0.started_at<=? 
+        and d1_0.status=?
+2025-07-04 17:16:44 - 
+    select
+        count(i1_0.id) 
+    from
+        incidents i1_0 
+    where
+        i1_0.created_at>=? 
+        and i1_0.created_at<=?
+2025-07-04 17:16:44 - 
+    select
+        count(i1_0.id) 
+    from
+        incidents i1_0 
+    where
+        i1_0.resolved_at>=? 
+        and i1_0.resolved_at<=? 
+        and i1_0.status='RESOLVED'
+2025-07-04 17:16:44 - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2025-07-04 17:16:44 - Writing [{deployments={total=0, failed=0, successful=0}, endDate=2025-07-04T17:16:44.300332191, incidents={to (truncated)...]
+2025-07-04 17:16:44 - Completed 200 OK
+2025-07-04 17:16:50 - GET "/api/metrics/cache/stats", parameters={}
+2025-07-04 17:16:50 - Mapped to com.engineering.metrics.controller.MetricsController#getCacheStatistics()
+2025-07-04 17:16:50 - 
+    select
+        count(mc1_0.id),
+        sum(case 
+            when mc1_0.expires_at>localtimestamp 
+                then 1 
+            else 0 
+        end),
+        sum(case 
+            when mc1_0.expires_at<=localtimestamp 
+                then 1 
+            else 0 
+        end) 
+    from
+        metrics_cache mc1_0
+2025-07-04 17:16:50 - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2025-07-04 17:16:50 - Writing [{validEntries=0, totalEntries=0, expiredEntries=0, hitRate=0}]
+2025-07-04 17:16:50 - Completed 200 OK
+2025-07-04 17:16:53 - GET "/api/metrics", parameters={}
+2025-07-04 17:16:53 - Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2025-07-04 17:16:53 - Resource not found
+2025-07-04 17:16:53 - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics.]
+2025-07-04 17:16:53 - Completed 404 NOT_FOUND
+2025-07-04 17:16:53 - "ERROR" dispatch for GET "/api/error", parameters={}
+2025-07-04 17:16:53 - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#errorHtml(HttpServletRequest, HttpServletResponse)
+2025-07-04 17:16:53 - Selected 'text/html' given [text/html, text/html;q=0.8]
+2025-07-04 17:16:53 - Exiting from "ERROR" dispatch, status 404
+2025-07-04 17:17:00 - GET "/api/metrics/health", parameters={}
+2025-07-04 17:17:00 - Mapped to com.engineering.metrics.controller.MetricsController#healthCheck()
+2025-07-04 17:17:00 - Using 'application/json;q=0.8', given [text/html, application/xhtml+xml, image/avif, image/webp, image/apng, application/xml;q=0.9, */*;q=0.8, application/signed-exchange;v=b3;q=0.7] and supported [application/json, application/*+json]
+2025-07-04 17:17:00 - Writing [{service=Engineering Metrics Dashboard, status=UP, timestamp=2025-07-04T17:17:00.952937615}]
+2025-07-04 17:17:00 - Completed 200 OK
+2025-07-04 17:17:19 - GET "/api/", parameters={}
+2025-07-04 17:17:19 - Selected '*/*' given [*/*]
+2025-07-04 17:17:19 - View name 'forward:', model {}
+2025-07-04 17:17:19 - Forwarding to [index.html]
+2025-07-04 17:17:19 - "FORWARD" dispatch for GET "/api/index.html", parameters={}
+2025-07-04 17:17:19 - Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2025-07-04 17:17:19 - Exiting from "FORWARD" dispatch, status 200
+2025-07-04 17:17:19 - Completed 200 OK
+2025-07-04 17:17:37 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-07-04 17:17:37 - HikariPool-1 - Shutdown initiated...
+2025-07-04 17:17:37 - HikariPool-1 - Shutdown completed.

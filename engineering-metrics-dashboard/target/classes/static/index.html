@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Metrics Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .controls h3 {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .control-group select,
+        .control-group input {
+            padding: 0.5rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .control-group button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .control-group button:hover {
+            background: #5a6fd8;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-card h3 {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .cfr-value {
+            color: #e74c3c;
+        }
+
+        .mttr-value {
+            color: #f39c12;
+        }
+
+        .metric-unit {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-description {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h4 {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #c33;
+        }
+
+        .success {
+            background: #efe;
+            color: #363;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #363;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .control-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .metric-value {
+                font-size: 2rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Engineering Metrics Dashboard</h1>
+            <p>Track Change Failure Rate and Mean Time to Recovery</p>
+        </div>
+
+        <div class="controls">
+            <h3>Time Range Selection</h3>
+            <div class="control-group">
+                <label for="timeRange">Time Range:</label>
+                <select id="timeRange">
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d" selected>Last 30 Days</option>
+                    <option value="90d">Last 90 Days</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+                
+                <div id="customDates" style="display: none;">
+                    <label for="startDate">Start Date:</label>
+                    <input type="datetime-local" id="startDate">
+                    
+                    <label for="endDate">End Date:</label>
+                    <input type="datetime-local" id="endDate">
+                </div>
+                
+                <button onclick="loadMetrics()">Update Metrics</button>
+                <button onclick="clearCache()">Clear Cache</button>
+            </div>
+        </div>
+
+        <div id="errorMessage"></div>
+        <div id="successMessage"></div>
+
+        <div id="loadingMessage" class="loading" style="display: none;">
+            Loading metrics...
+        </div>
+
+        <div id="metricsContent">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Change Failure Rate</h3>
+                    <div class="metric-value cfr-value" id="cfrValue">-</div>
+                    <div class="metric-unit" id="cfrPercentage">-</div>
+                    <div class="metric-description">Incidents per deployment</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Mean Time to Recovery</h3>
+                    <div class="metric-value mttr-value" id="mttrValue">-</div>
+                    <div class="metric-unit">hours</div>
+                    <div class="metric-description">Average incident resolution time</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Deployment Statistics</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Deployments:</span>
+                        <span class="stat-value" id="totalDeployments">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Successful:</span>
+                        <span class="stat-value" id="successfulDeployments">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Failed:</span>
+                        <span class="stat-value" id="failedDeployments">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Success Rate:</span>
+                        <span class="stat-value" id="successRate">-</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Incident Statistics</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Incidents:</span>
+                        <span class="stat-value" id="totalIncidents">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Resolved:</span>
+                        <span class="stat-value" id="resolvedIncidents">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active:</span>
+                        <span class="stat-value" id="activeIncidents">-</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Time Period</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Start Date:</span>
+                        <span class="stat-value" id="periodStart">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">End Date:</span>
+                        <span class="stat-value" id="periodEnd">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Last Updated:</span>
+                        <span class="stat-value" id="lastUpdated">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Engineering Metrics Dashboard - Built with Spring Boot and PostgreSQL</p>
+        </div>
+    </div>
+
+    <script>
+        // API base URL
+        const API_BASE = '/api/metrics';
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadMetrics();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('timeRange').addEventListener('change', function() {
+                const customDates = document.getElementById('customDates');
+                if (this.value === 'custom') {
+                    customDates.style.display = 'block';
+                } else {
+                    customDates.style.display = 'none';
+                }
+            });
+        }
+
+        async function loadMetrics() {
+            showLoading(true);
+            clearMessages();
+
+            try {
+                const params = getTimeRangeParams();
+                const response = await fetch(`${API_BASE}/dashboard?${params}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                updateDashboard(data);
+                showSuccess('Metrics updated successfully');
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+                showError(`Failed to load metrics: ${error.message}`);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function getTimeRangeParams() {
+            const timeRange = document.getElementById('timeRange').value;
+            let params = `range=${timeRange}`;
+
+            if (timeRange === 'custom') {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                
+                if (!startDate || !endDate) {
+                    throw new Error('Please select both start and end dates for custom range');
+                }
+                
+                params += `&startDate=${startDate}&endDate=${endDate}`;
+            }
+
+            return params;
+        }
+
+        function updateDashboard(data) {
+            // Update main metrics
+            const cfr = data.metrics.changeFailureRate;
+            const mttr = data.metrics.meanTimeToRecovery;
+
+            document.getElementById('cfrValue').textContent = cfr.value;
+            document.getElementById('cfrPercentage').textContent = `${cfr.percentage}%`;
+            document.getElementById('mttrValue').textContent = mttr.value;
+
+            // Update deployment statistics
+            document.getElementById('totalDeployments').textContent = data.deployments.total;
+            document.getElementById('successfulDeployments').textContent = data.deployments.successful;
+            document.getElementById('failedDeployments').textContent = data.deployments.failed;
+            document.getElementById('successRate').textContent = 
+                data.deployments.successRate ? `${data.deployments.successRate}%` : 'N/A';
+
+            // Update incident statistics
+            document.getElementById('totalIncidents').textContent = data.incidents.total;
+            document.getElementById('resolvedIncidents').textContent = data.incidents.resolved;
+            document.getElementById('activeIncidents').textContent = data.incidents.active;
+
+            // Update time period
+            document.getElementById('periodStart').textContent = formatDateTime(data.startDate);
+            document.getElementById('periodEnd').textContent = formatDateTime(data.endDate);
+            document.getElementById('lastUpdated').textContent = formatDateTime(data.generatedAt);
+        }
+
+        async function clearCache() {
+            try {
+                const response = await fetch(`${API_BASE}/cache/expired`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                showSuccess(`Cache cleared: ${data.deletedCount} entries removed`);
+            } catch (error) {
+                console.error('Error clearing cache:', error);
+                showError(`Failed to clear cache: ${error.message}`);
+            }
+        }
+
+        function formatDateTime(dateTimeString) {
+            if (!dateTimeString) return 'N/A';
+            
+            const date = new Date(dateTimeString);
+            return date.toLocaleString();
+        }
+
+        function showLoading(show) {
+            const loading = document.getElementById('loadingMessage');
+            const content = document.getElementById('metricsContent');
+            
+            if (show) {
+                loading.style.display = 'block';
+                content.style.opacity = '0.5';
+            } else {
+                loading.style.display = 'none';
+                content.style.opacity = '1';
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => errorDiv.innerHTML = '', 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.innerHTML = `<div class="success">${message}</div>`;
+            setTimeout(() => successDiv.innerHTML = '', 3000);
+        }
+
+        function clearMessages() {
+            document.getElementById('errorMessage').innerHTML = '';
+            document.getElementById('successMessage').innerHTML = '';
+        }
+
+        // Auto-refresh every 5 minutes
+        setInterval(loadMetrics, 5 * 60 * 1000);
+    </script>
+</body>
+</html>
